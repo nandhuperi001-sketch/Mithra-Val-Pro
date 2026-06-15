@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mithra ValPro - Property Valuation Services</title>
+    <link rel="icon" type="image/png" href="logo.jpeg">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 60px;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+    color: #2D3142; 
+    background: #fff;
+}
+
+.container {
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* HEADER TOP - SCROLL PANA MARAIDUM */
+.header-top {
+    background: #ffffff;
+    padding: 18px 20px 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border-bottom: 3px solid #6A1E20;
+    transition: all 0.4s ease;
+}
+
+.header-top.hide {
+    display: none !important;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-decoration: none;
+}
+
+.logo img {
+    height: 140px;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #6A1E20;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+/* NAV - FULLY STICKY */
+.navbar-wrapper {
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    border-top: 1px solid #f0f0f0;
+}
+
+nav > a, .dropbtn {
+    color: #1E2229;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 0;
+}
+
+nav a:hover, .dropbtn:hover {
+    color: #B28746;
+}
+
+/* DROPDOWN - CLICK PANA OPEN AAGUM */
+.dropdown {
+    position: relative;
+}
+
+.dropbtn i {
+    transition: transform 0.3s ease;
+    font-size: 10px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    min-width: 260px;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.12);
+    border-radius: 8px;
+    z-index: 1000;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-top: 3px solid #B28746; 
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+/* Ithu dhaan main fix - .active class vandha mattum kaatum */
+.dropdown.active .dropdown-content {
+    display: block;
+}
+
+.dropdown.active .dropbtn i {
+    transform: rotate(180deg);
+}
+
+.dropdown-content a {
+    color: #2D3142 !important;
+    padding: 12px 20px;
+    text-decoration: none;
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    border-bottom: 1px solid #f2f2f2;
+    transition: all 0.2s ease;
+    white-space: normal;
+}
+
+.dropdown-content a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-content a:hover {
+    background-color: #FAF6F0;
+    color: #6A1E20 !important;
+    padding-left: 25px;
+}
+
+/* Hero Banner */
+.hero-banner {
+    background: linear-gradient(135deg, rgba(106, 30, 32, 0.95), rgba(28, 35, 43, 0.92)), 
+                url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600') center/cover;
+    color: white;
+    padding: 130px 0;
+    text-align: center;
+}
+
+.hero-banner h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+}
+
+.hero-banner p {
+    font-size: 1.15rem;
+    opacity: 0.95;
+    max-width: 700px;
+    margin: 0 auto 35px;
+    font-weight: 400;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #B28746; 
+    color: #fff;
+    padding: 16px 40px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero-btn:hover {
+    background: #fff;
+    color: #6A1E20;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Services Section */
+.services-section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    color: #6A1E20;
+    font-size: 2.4rem;
+    margin-bottom: 15px;
+    font-weight: 800;
+    font-family: 'Cinzel', serif;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 60px;
+    font-size: 16px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(106, 30, 32, 0.15);
+}
+
+.service-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.service-content {
+    padding: 30px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card h3 {
+    color: #6A1E20;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+.service-card p {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 20px;
+    line-height: 1.7;
+    flex: 1;
+}
+
+.service-card a {
+    color: #B28746;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    display: inline-block;
+}
+
+.service-card a:hover {
+    color: #6A1E20;
+}
+
+/* Types Section */
+.types-section {
+    padding: 80px 0;
+    background: #FAF6F0; 
+}
+
+.types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.type-box {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.type-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(106, 30, 32, 0.15);
+}
+
+.type-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.type-box h4 {
+    color: #6A1E20;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.type-box p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.type-btn {
+    display: inline-block;
+    background: #6A1E20;
+    color: white;
+    padding: 12px 35px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.type-btn:hover {
+    background: #B28746;
+    transform: translateY(-2px);
+}
+
+/* Why Section */
+.why-section {
+    padding: 80px 0;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.why-card {
+    text-align: center;
+    padding: 30px;
+}
+
+.why-icon {
+    width: 70px;
+    height: 70px;
+    background: #FAF6F0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 20px;
+    color: #B28746;
+}
+
+.why-card h3 {
+    color: #6A1E20;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.why-card p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Mission Section */
+.mission-section {
+    padding: 80px 0;
+    background: #f8f9fa;
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    margin-top: 50px;
+}
+
+.mission-box {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    border-left: 5px solid #6A1E20;
+}
+
+.mission-box h3 {
+    color: #6A1E20;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.mission-box p {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Contact Section */
+.contact-section {
+    padding: 80px 0;
+    background: #FAF6F0;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+    margin-top: 50px;
+    align-items: stretch;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-info h3 {
+    color: #6A1E20;
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.response-time {
+    color: #28a745;
+    font-weight: 600;
+    margin-bottom: 35px;
+    font-size: 15px;
+    background: #e8f5e9;
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.contact-item i {
+    font-size: 1.6rem;
+    color: #6A1E20;
+    width: 30px;
+    margin-top: 3px;
+}
+
+.contact-item strong {
+    display: block;
+    color: #6A1E20;
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.contact-item a {
+    color: #555;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.contact-item a:hover {
+    color: #B28746;
+}
+
+.office-hours {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-top: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-left: 4px solid #B28746;
+}
+
+.office-hours h4 {
+    color: #6A1E20;
+    margin-bottom: 18px;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+.office-hours p {
+    color: #555;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.office-hours .address {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid #eee;
+    line-height: 1.7;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.address i {
+    margin-top: 4px;
+    color: #6A1E20;
+}
+
+.map-box {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+    height: 100%;
+    min-height: 450px;
+}
+
+.map-box iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.call-sticky {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #6A1E20;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    z-index: 999;
+    box-shadow: 0 4px 20px rgba(106, 30, 32, 0.4);
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.call-sticky:hover {
+    background: #B28746;
+    transform: scale(1.05);
+}
+
+/* Menu Toggle */
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    color: #6A1E20;
+    cursor: pointer;
+    background: none;
+    border: none;
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    z-index: 1001;
+}
+
+/* Footer */
+.footer-simple {
+    background: #6A1E20;
+    color: white;
+    padding: 40px 0 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-left p {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.footer-links a:hover {
+    color: #B28746;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.footer-logo img {
+    height: 50px;
+    width: auto;
+}
+
+.footer-logo-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    font-family: 'Cinzel', serif;
+}
+
+/* MOBILE */
+@media (max-width: 1200px) {
+    .header-top {
+        padding: 14px 20px 10px;
+    }
+    .logo img { height: 100px; }
+    .logo-text { font-size: 2rem; }
+    
+    .menu-toggle {
+        display: block;
+    }
+    nav {
+        display: none;
+        flex-direction: column;
+        position: fixed;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        padding: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        gap: 15px;
+        align-items: flex-start;
+        border-top: 1px solid #f2f2f2;
+        max-height: calc(100vh - 60px);
+        overflow-y: auto;
+    }
+    nav.active {
+        display: flex;
+    }
+    nav > a, .dropbtn {
+        margin: 0;
+        font-size: 14px;
+        width: 100%;
+        padding: 8px 0;
+    }
+    
+    /* Mobile la dropdown full width */
+    .dropdown-content {
+        position: static;
+        transform: none;
+        box-shadow: none;
+        width: 100%;
+        padding-left: 15px;
+        background: #FAF6F0;
+        border-top: none;
+        margin-top: 5px;
+    }
+}
+
+@media (max-width: 992px) {
+    .mission-grid, .contact-grid { grid-template-columns: 1fr; }
+    .map-box { min-height: 350px; order: 2; }
+    .contact-info { order: 1; }
+}
+
+@media (max-width: 768px) {
+    html { scroll-padding-top: 55px; }
+    .hero-banner h1 { font-size: 2rem; }
+    .logo img { height: 80px; }
+    .logo-text { font-size: 1.6rem; }
+    .call-sticky { display: flex; }
+    .footer-content { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+    <div class="header-top" id="headerTop">
+        <a href="index.html" class="logo">
+            <img src="logo.jpeg" alt="Mithra ValPro Logo">
+            <span class="logo-text">MITHRA VALPRO</span>
+        </a>
+    </div>
+    
+    <div class="navbar-wrapper">
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav id="navbar">
+            <a href="index.html">Home</a>
+            
+            <div class="dropdown">
+                <span class="dropbtn">Immovable <i class="fas fa-chevron-down" style="font-size:10px"></i></span>
+                <div class="dropdown-content">
+                    <a href="immovable.html#residential">Residential Property</a>
+                    <a href="immovable.html#commercial">Commercial Property</a>
+                    <a href="immovable.html#industrial">Industrial Property</a>
+                    <a href="immovable.html#agricultural">Agricultural Land</a>
+                    <a href="immovable.html#vacant">Vacant Land / Plot</a>
+                    <a href="immovable.html#institutional">Institutional Property</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <span class="dropbtn">Capital Gain <i class="fas fa-chevron-down" style="font-size:10px"></i></span>
+                <div class="dropdown-content">
+                    <a href="capitagain.html#sale-date">Sale Date Fair Market Value</a>
+                    <a href="capitagain.html#purchase-date">Purchase Date Fair Market Value</a>
+                    <a href="capitagain.html#inherited">Inherited Property Valuation</a>
+                    <a href="capitagain.html#residential-cg">Residential Capital Gain</a>
+                    <a href="capitagain.html#commercial-cg">Commercial Capital Gain</a>
+                    <a href="capitagain.html#agricultural-cg">Agricultural Land Capital Gain</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <span class="dropbtn">Cost of Construction <i class="fas fa-chevron-down" style="font-size:10px"></i></span>
+                <div class="dropdown-content">
+                    <a href="costofconstruction.html#residential">Residential Building Cost</a>
+                    <a href="costofconstruction.html#commercial">Commercial Building Cost</a>
+                    <a href="costofconstruction.html#industrial">Industrial Construction Cost</a>
+                    <a href="costofconstruction.html#renovation">Renovation & Addition Cost</a>
+                    <a href="costofconstruction.html#bank-loan">Bank Loan Construction Cost</a>
+                    <a href="costofconstruction.html#insurance">Insurance Valuation Cost</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <span class="dropbtn">Stamp Duty <i class="fas fa-chevron-down" style="font-size:10px"></i></span>
+                <div class="dropdown-content">
+                    <a href="stampduty.html#residential">Residential Stamp Duty</a>
+                    <a href="stampduty.html#commercial">Commercial Stamp Duty</a>
+                    <a href="stampduty.html#agricultural">Agricultural Land</a>
+                    <a href="stampduty.html#registration">Registration Value</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <span class="dropbtn">Estimation <i class="fas fa-chevron-down" style="font-size:10px"></i></span>
+                <div class="dropdown-content">
+                    <a href="estimation and costing.html#project">Project Estimation</a>
+                    <a href="estimation and costing.html#boq">Bill of Quantities</a>
+                    <a href="estimation and costing.html#costing">Cost Analysis</a>
+                    <a href="estimation and costing.html#detailed">Detailed Estimation</a>
+                </div>
+            </div>
+
+            <a href="#services">Process</a>
+            <a href="index.html#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+
+    <section class="hero-banner">
+        <div class="container">
+            <h1>Fast, Reliable & Accurate Valuation Reports</h1>
+            <p>Professional valuation services for residential and commercial properties. Get detailed valuation reports for your requirements.</p>
+            <a href="#services" class="hero-btn">View Services</a>
+        </div>
+    </section>
+
+    <section class="services-section" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">We provide valuation services for various property types and purposes</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600" alt="Immovable Property" class="service-image">
+                    <div class="service-content">
+                        <h3>Immovable Property Valuation</h3>
+                        <p>Valuation reports for land, houses, apartments, and commercial buildings for various legal and financial purposes.</p>
+                        <a href="immovable.html">View Details →</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600" alt="Capital Gain" class="service-image">
+                    <div class="service-content">
+                        <h3>Capital Gain Valuation</h3>
+                        <p>Property valuation for capital gains calculation as per income tax requirements.</p>
+                        <a href="capitagain.html">View Details →</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600" alt="Construction Cost" class="service-image">
+                    <div class="service-content">
+                        <h3>Cost of Construction</h3>
+                        <p>Construction cost assessment reports with detailed breakdown and technical specifications.</p>
+                        <a href="costofconstruction.html">View Details →</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600" alt="Stamp Duty" class="service-image">
+                    <div class="service-content">
+                        <h3>Stamp Duty Valuation</h3>
+                        <p>Property valuation for stamp duty and registration purposes with fair market value assessment.</p>
+                        <a href="stampduty.html">View Details →</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600" alt="Estimation" class="service-image">
+                    <div class="service-content">
+                        <h3>Estimation & Costing</h3>
+                        <p>Project cost estimation, bill of quantities preparation and detailed cost analysis for construction projects.</p>
+                        <a href="estimation and costing.html">View Details →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="types-section">
+        <div class="container">
+            <h2 class="section-title">Types of Buildings We Evaluate</h2>
+            <p class="section-subtitle">We provide valuation services for all types of properties</p>
+            
+            <div class="types-grid">
+                <div class="type-box">
+                    <div class="type-icon">🏠</div>
+                    <h4>Residential</h4>
+                    <p>Independent houses, apartments, villas and residential complexes</p>
+                    <a href="residential.html" class="type-btn">Know More</a>
+                </div>
+
+                <div class="type-box">
+                    <div class="type-icon">🏢</div>
+                    <h4>Commercial</h4>
+                    <p>Office buildings, shops, malls and commercial complexes</p>
+                    <a href="commercial.html" class="type-btn">Know More</a>
+                </div>
+
+                <div class="type-box">
+                    <div class="type-icon">🏭</div>
+                    <h4>Industrial</h4>
+                    <p>Factories, warehouses, godowns and industrial units</p>
+                    <a href="industrial.html" class="type-btn">Know More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us</h2>
+            <p class="section-subtitle">Professional approach to property valuation</p>
+            
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">📋</div>
+                    <h3>Detailed Reports</h3>
+                    <p>Comprehensive valuation reports with technical details and market analysis.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">⚖️</div>
+                    <h3>Legal Compliance</h3>
+                    <p>Reports prepared following standard valuation methodologies and guidelines.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">🎯</div>
+                    <h3>Accurate Assessment</h3>
+                    <p>Technical evaluation based on property condition, location and market factors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mission-section" id="about">
+        <div class="container">
+            <h2 class="section-title">Our Mission & Vision</h2>
+            
+            <div class="mission-grid">
+                <div class="mission-box">
+                    <h3>Our Mission</h3>
+                    <p>To provide reliable and professional property valuation services with detailed technical assessment. We aim to deliver accurate valuation reports that help clients in their property related decisions.</p>
+                </div>
+
+                <div class="mission-box">
+                    <h3>Our Vision</h3>
+                    <p>To be a trusted name in property valuation services by maintaining quality standards and professional approach in all our valuation assignments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-subtitle">Bank Approved Property Valuer | Fast & Reliable Service</p>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p class="response-time">⚡ We respond Immediately - 9:00 AM - 6:00 PM</p>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <strong>Call Us</strong>
+                            <a href="tel:+919629015603">+91 96290 15603</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email Us</strong>
+                             <a href="mailto:contact@md.mithravalpro.com">contact@md.mithravalpro.com</a><br>
+                            <a href="mailto:mithravalpro.com">mithravalpro.com</a>
+                        </div>
+                    </div>
+
+                    <div class="office-hours">
+                        <h4><i class="fas fa-clock"></i>Office Hours</h4>
+                        <p><strong>Monday - Saturday:</strong> 9:00 AM - 6:00 PM</p>
+                        <p><strong>Sunday:</strong> Holiday</p>
+                        <p class="address"><i class="fas fa-map-marker-alt"></i>No.9,<br> First Floor,<br> ECR Road, Lawspet,<br> Puducherry-605008</p>
+                    </div>
+                </div>
+
+                <div class="map-box">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3903.313175228201!2d79.81934609999999!3d11.9528056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a53615f9c14e6a3%3A0xcf58d0b9e228ca3b!2sMithra%20ValPro!5e0!3m2!1sen!2sin!4v1781496505901!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <a href="tel:+919629015603" class="call-sticky">
+        <i class="fas fa-phone-alt"></i>Call Now
+    </a>
+
+    <script>
+const menuToggle = document.getElementById('menuToggle');
+const navbar = document.getElementById('navbar');
+const headerTop = document.getElementById('headerTop');
+
+// Scroll panna logo line mattum maraidum
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+        headerTop.classList.add('hide');
+    } else {
+        headerTop.classList.remove('hide');
+    }
+});
+
+// Mobile menu toggle
+menuToggle.addEventListener('click', () => {
+    navbar.classList.toggle('active');
+});
+
+// Dropdown click fix - SIMPLIFIED VERSION
+document.querySelectorAll('.dropbtn').forEach(button => {
+    button.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const dropdown = this.parentElement;
+        
+        // Vera ellam dropdown close pannu
+        document.querySelectorAll('.dropdown').forEach(d => {
+            if(d !== dropdown) d.classList.remove('active');
+        });
+        
+        // Itha open/close pannu
+        dropdown.classList.toggle('active');
+    });
+});
+
+// Veliya click panna close aagum
+document.addEventListener('click', function() {
+    document.querySelectorAll('.dropdown').forEach(d => {
+        d.classList.remove('active');
+    });
+});
+
+// Resize panna mobile menu close aagum
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 1200) {
+        navbar.classList.remove('active');
+        document.querySelectorAll('.dropdown').forEach(d => {
+            d.classList.remove('active');
+        });
+    }
+});
+</script>
+</body>
+</html>

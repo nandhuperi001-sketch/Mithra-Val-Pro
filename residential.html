@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Residential Property Valuation - Mithra ValPro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 60px;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+    color: #2D3142; 
+    background: #fff;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* HEADER TOP - LOGO + TITLE - SCROLL PANA MARAIDUM - INDEX MAARI */
+.header-top {
+    background: #ffffff;
+    padding: 18px 20px 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border-bottom: 3px solid #6A1E20;
+    transition: all 0.4s ease;
+}
+
+.header-top.hide {
+    display: none !important;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-decoration: none;
+}
+
+.logo img {
+    height: 130px;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #6A1E20;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+/* NAV WRAPPER - MENU MATTUM STICKY */
+.navbar-wrapper {
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 12px 20px;
+}
+
+nav > a, .dropbtn {
+    color: #1E2229;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 0;
+}
+
+nav a:hover, .dropbtn:hover {
+    color: #B28746;
+}
+
+/* DROPDOWN SYSTEM - CLICK PANA OPEN AAGUM */
+.dropdown {
+    position: relative;
+}
+
+.dropbtn {
+    cursor: pointer;
+}
+
+.dropbtn i {
+    transition: transform 0.3s ease;
+    font-size: 10px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    min-width: 260px;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.12);
+    border-radius: 8px;
+    z-index: 1000;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-top: 3px solid #B28746; 
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+.dropdown.active .dropdown-content {
+    display: block;
+}
+
+.dropdown.active .dropbtn i {
+    transform: rotate(180deg);
+}
+
+.dropdown-content a {
+    color: #2D3142 !important;
+    padding: 12px 20px;
+    text-decoration: none;
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    border-bottom: 1px solid #f2f2f2;
+    transition: all 0.2s ease;
+    white-space: normal;
+}
+
+.dropdown-content a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-content a:hover {
+    background-color: #FAF6F0;
+    color: #6A1E20 !important;
+    padding-left: 25px;
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    color: #6A1E20;
+    cursor: pointer;
+    background: none;
+    border: none;
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    z-index: 1001;
+}
+
+/* Page Hero - INDEX MAARI */
+.page-hero {
+    background: linear-gradient(135deg, rgba(106, 30, 32, 0.95), rgba(28, 35, 43, 0.92)), 
+                url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600') center/cover;
+    color: white;
+    padding: 130px 0;
+    text-align: center;
+}
+
+.page-hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+}
+
+.page-hero p {
+    font-size: 1.15rem;
+    opacity: 0.95;
+    max-width: 700px;
+    margin: 0 auto;
+    font-weight: 400;
+}
+
+/* Types Section */
+.types-section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    color: #6A1E20;
+    font-size: 2.4rem;
+    margin-bottom: 15px;
+    font-weight: 800;
+    font-family: 'Cinzel', serif;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 60px;
+    font-size: 16px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 35px;
+}
+
+.type-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.type-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(106, 30, 32, 0.15);
+}
+
+.type-image {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.type-content {
+    padding: 30px;
+}
+
+.type-content h3 {
+    color: #6A1E20;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.type-content p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.type-btn {
+    display: inline-block;
+    color: #B28746;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.type-btn:hover {
+    color: #6A1E20;
+    padding-left: 5px;
+}
+
+/* Info Section - INDEX WHY US MAARI */
+.info-section {
+    padding: 80px 0;
+    background: #FAF6F0;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.info-box {
+    background: white;
+    padding: 35px 30px;
+    border-radius: 10px;
+    border-left: 4px solid #6A1E20;
+    transition: 0.3s;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    text-align: center;
+}
+
+.info-box:hover {
+    box-shadow: 0 5px 20px rgba(106, 30, 32, 0.15);
+    transform: translateX(5px);
+}
+
+.info-icon {
+    width: 50px;
+    height: 50px;
+    background: #6A1E20;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 auto 20px;
+}
+
+.info-box h4 {
+    color: #6A1E20;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.info-box p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* CTA Section - INDEX BUTTON STYLE */
+.cta-section {
+    padding: 80px 0;
+    background: #6A1E20;
+    color: white;
+    text-align: center;
+}
+
+.cta-section h2 {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+}
+
+.cta-section p {
+    font-size: 17px;
+    margin-bottom: 35px;
+    opacity: 0.9;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-btn {
+    display: inline-block;
+    background: #B28746;
+    color: #fff;
+    padding: 16px 40px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cta-btn:hover {
+    background: #fff;
+    color: #6A1E20;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Gallery Section */
+.gallery-section {
+    padding: 80px 0;
+    background: #f8f9fa;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 50px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    cursor: pointer;
+    height: 250px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.15);
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(106, 30, 32, 0.9), transparent);
+    padding: 20px;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-overlay h4 {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    text-align: center;
+}
+
+/* Reviews Section */
+.reviews-section {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.review-card {
+    background: #FAF6F0;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    transition: 0.3s;
+    border-left: 4px solid #6A1E20;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.review-stars {
+    color: #ffc107;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.review-text {
+    color: #555;
+    line-height: 1.8;
+    font-size: 1rem;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.review-author {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.author-avatar {
+    width: 50px;
+    height: 50px;
+    background: #6A1E20;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.author-info h4 {
+    margin: 0;
+    color: #6A1E20;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.author-info span {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* Contact Section */
+.contact-section {
+    padding: 80px 0;
+    background: #FAF6F0;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+    margin-top: 50px;
+    align-items: stretch;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-info h3 {
+    color: #6A1E20;
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.response-time {
+    color: #28a745;
+    font-weight: 600;
+    margin-bottom: 35px;
+    font-size: 15px;
+    background: #e8f5e9;
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.contact-item i {
+    font-size: 1.6rem;
+    color: #6A1E20;
+    width: 30px;
+    margin-top: 3px;
+}
+
+.contact-item strong {
+    display: block;
+    color: #6A1E20;
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.contact-item a {
+    color: #555;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.contact-item a:hover {
+    color: #B28746;
+}
+
+.office-hours {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-top: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-left: 4px solid #B28746;
+}
+
+.office-hours h4 {
+    color: #6A1E20;
+    margin-bottom: 18px;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+.office-hours p {
+    color: #555;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.office-hours .address {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid #e5e5e5;
+    line-height: 1.7;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.address i {
+    margin-top: 4px;
+    color: #6A1E20;
+}
+
+.map-box {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+    height: 100%;
+    min-height: 450px;
+}
+
+.map-box iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.call-sticky {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #6A1E20;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    z-index: 999;
+    box-shadow: 0 4px 20px rgba(106, 30, 32, 0.4);
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.call-sticky:hover {
+    background: #B28746;
+    transform: scale(1.05);
+}
+
+/* Footer */
+.footer-simple {
+    background: #6A1E20;
+    color: white;
+    padding: 40px 0 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-left p {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.footer-links a:hover {
+    color: #B28746;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+}
+
+/* BREAKPOINTS */
+@media (max-width: 1200px) {
+    .header-top {
+        padding: 14px 20px 10px;
+    }
+    .logo img { height: 100px; }
+    .logo-text { font-size: 2rem; }
+    
+    .menu-toggle {
+        display: block;
+    }
+    nav {
+        display: none;
+        flex-direction: column;
+        position: fixed;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        padding: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        gap: 15px;
+        align-items: flex-start;
+        border-top: 1px solid #f2f2f2;
+        max-height: calc(100vh - 60px);
+        overflow-y: auto;
+    }
+    nav.active {
+        display: flex;
+    }
+    nav > a, .dropbtn {
+        margin: 0;
+        font-size: 14px;
+        width: 100%;
+        padding: 8px 0;
+    }
+    
+    .dropdown-content {
+        position: static;
+        transform: none;
+        box-shadow: none;
+        width: 100%;
+        padding-left: 15px;
+        background: #FAF6F0;
+        border-top: none;
+        border: none;
+        margin-top: 0;
+        display: none;
+    }
+    
+    .dropdown.active .dropdown-content {
+        display: block;
+    }
+}
+
+@media (max-width: 968px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .map-box {
+        min-height: 350px;
+        order: 2;
+    }
+    
+    .contact-info {
+        order: 1;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .gallery-item {
+        height: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+    html { scroll-padding-top: 55px; }
+    .page-hero {
+        padding: 70px 0;
+    }
+
+    .page-hero h1 {
+        font-size: 2rem;
+    }
+
+    .types-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .logo img {
+        height: 80px;
+    }
+
+    .logo-text {
+        font-size: 1.6rem;
+    }
+
+    .call-sticky {
+        display: flex;
+    }
+    
+    .contact-item {
+        padding: 20px;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .footer-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+<body>
+
+    <!-- LOGO LINE - SCROLL PANA MARAIDUM -->
+    <div class="header-top" id="headerTop">
+        <a href="index.html" class="logo">
+            <img src="logo.jpeg" alt="Mithra ValPro Logo">
+            <span class="logo-text">MITHRA VALPRO</span>
+        </a>
+    </div>
+    
+    <!-- MENU LINE - STICKY AH IRUKUM -->
+    <div class="navbar-wrapper">
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav id="navbar">
+            <a href="index.html">Home</a>
+            
+            <div class="dropdown">
+                <span class="dropbtn">Immovable <i class="fas fa-chevron-down"></i></span>
+                <div class="dropdown-content">
+                    <a href="immovable.html#residential">Residential Property</a>
+                    <a href="immovable.html#commercial">Commercial Property</a>
+                    <a href="immovable.html#industrial">Industrial Property</a>
+                    <a href="immovable.html#agricultural">Agricultural Land</a>
+                    <a href="immovable.html#vacant">Vacant Land / Plot</a>
+                    <a href="immovable.html#institutional">Institutional Property</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <span class="dropbtn">Capital Gain <i class="fas fa-chevron-down"></i></span>
+                <div class="dropdown-content">
+                    <a href="capitagain.html#sale-date">Sale Date Fair Market Value</a>
+                    <a href="capitagain.html#purchase-date">Purchase Date Fair Market Value</a>
+                    <a href="capitagain.html#inherited">Inherited Property Valuation</a>
+                    <a href="capitagain.html#residential-cg">Residential Capital Gain</a>
+                    <a href="capitagain.html#commercial-cg">Commercial Capital Gain</a>
+                    <a href="capitagain.html#agricultural-cg">Agricultural Land Capital Gain</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <span class="dropbtn">Cost of Construction <i class="fas fa-chevron-down"></i></span>
+                <div class="dropdown-content">
+                    <a href="costofconstruction.html#residential">Residential Building Cost</a>
+                    <a href="costofconstruction.html#commercial">Commercial Building Cost</a>
+                    <a href="costofconstruction.html#industrial">Industrial Construction Cost</a>
+                    <a href="costofconstruction.html#renovation">Renovation & Addition Cost</a>
+                    <a href="costofconstruction.html#bank-loan">Bank Loan Construction Cost</a>
+                    <a href="costofconstruction.html#insurance">Insurance Valuation Cost</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <span class="dropbtn">Stamp Duty <i class="fas fa-chevron-down"></i></span>
+                <div class="dropdown-content">
+                    <a href="stampduty.html#registration">Property Registration Valuation</a>
+                    <a href="stampduty.html#residential-sd">Residential Stamp Duty Valuation</a>
+                    <a href="stampduty.html#commercial-sd">Commercial Stamp Duty Valuation</a>
+                    <a href="stampduty.html#land-sd">Land Stamp Duty Valuation</a>
+                    <a href="stampduty.html#gift-deed">Gift Deed Valuation</a>
+                    <a href="stampduty.html#lease-deed">Lease Deed Valuation</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <span class="dropbtn">Estimation <i class="fas fa-chevron-down"></i></span>
+                <div class="dropdown-content">
+                    <a href="estimation and costing.html#project">Project Estimation</a>
+                    <a href="estimation and costing.html#boq">Bill of Quantities</a>
+                    <a href="estimation and costing.html#costing">Cost Analysis</a>
+                    <a href="estimation and costing.html#detailed">Detailed Estimation</a>
+                    <a href="estimation and costing.html#material">Material & Labour Estimation</a>
+                    <a href="estimation and costing.html#tender">Tender Estimation</a>
+                </div>
+            </div>
+
+            <a href="index.html#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>Residential Property Valuation</h1>
+            <p>Accurate valuation reports for houses, flats, villas & plots. Trusted reports for home loans, buying/selling, legal & tax purposes.</p>
+        </div>
+    </section>
+
+    <section class="types-section">
+        <div class="container">
+            <h2 class="section-title">Types of Residential Properties We Value</h2>
+            <p class="section-subtitle">Professional valuation services for all types of residential properties</p>
+            
+            <div class="types-grid">
+                <div class="type-card" id="houses">
+                    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600" alt="Independent Houses" class="type-image">
+                    <div class="type-content">
+                        <h3>Independent Houses</h3>
+                        <p>Individual houses, bungalows and villas with land and building valuation including amenities.</p>
+                        <a href="#contact" class="type-btn">Get Quote →</a>
+                    </div>
+                </div>
+
+                <div class="type-card" id="apartments">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600" alt="Apartments" class="type-image">
+                    <div class="type-content">
+                        <h3>Apartments & Flats</h3>
+                        <p>2BHK, 3BHK apartments, flats in gated communities with UDS and built-up area calculation.</p>
+                        <a href="#contact" class="type-btn">Get Quote →</a>
+                    </div>
+                </div>
+
+                <div class="type-card" id="villas">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600" alt="Villas" class="type-image">
+                    <div class="type-content">
+                        <h3>Luxury Villas</h3>
+                        <p>Premium villas, duplex houses and luxury properties with high-end specifications valuation.</p>
+                        <a href="#contact" class="type-btn">Get Quote →</a>
+                    </div>
+                </div>
+
+                <div class="type-card" id="row-houses">
+                    <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600" alt="Row Houses" class="type-image">
+                    <div class="type-content">
+                        <h3>Row Houses & Townhouses</h3>
+                        <p>Row houses, townhouses and duplex units in residential complexes and townships.</p>
+                        <a href="#contact" class="type-btn">Get Quote →</a>
+                    </div>
+                </div>
+
+                <div class="type-card" id="plots">
+                    <img src="https://images.unsplash.com/photo-1628624747186-a941c476b7ef?w=600" alt="Residential Plots" class="type-image">
+                    <div class="type-content">
+                        <h3>Residential Plots</h3>
+                        <p>Vacant residential plots, DTCP approved layouts and residential land valuation.</p>
+                        <a href="#contact" class="type-btn">Get Quote →</a>
+                    </div>
+                </div>
+
+                <div class="type-card" id="farm-houses">
+                    <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=600" alt="Farm Houses" class="type-image">
+                    <div class="type-content">
+                        <h3>Farm Houses</h3>
+                        <p>Farm houses, weekend homes and agricultural land with residential buildings.</p>
+                        <a href="#contact" class="type-btn">Get Quote →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+     <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Residential Property Gallery</h2>
+            <p class="section-subtitle">Independent Houses, Luxury Houses and residential spaces we have valued</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800" alt="Kitchen Interior">
+                    <div class="gallery-overlay">
+                        <h4>Kitchen Interior</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800" alt="Residential Plot">
+                    <div class="gallery-overlay">
+                        <h4>Residential Plot</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800" alt="Gated Community">
+                    <div class="gallery-overlay">
+                        <h4>Gated Community</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800" alt="Modern Villa">
+                    <div class="gallery-overlay">
+                        <h4>Modern Villa</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800" alt="Residential Apartment Building">
+                    <div class="gallery-overlay">
+                        <h4>Residential Apartment Building</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800" alt="Luxury House Exterior">
+                    <div class="gallery-overlay">
+                        <h4>Luxury House Exterior</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800" alt="Living Room Interior">
+                    <div class="gallery-overlay">
+                        <h4>Living Room Interior</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800" alt="Bedroom Interior">
+                    <div class="gallery-overlay">
+                        <h4>Bedroom Interior</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="info-section">
+        <div class="container">
+            <h2 class="section-title">Why Residential Property Valuation?</h2>
+            <p class="section-subtitle">Key benefits and purposes of residential property valuation</p>
+            
+            <div class="info-grid">
+                <div class="info-box">
+                    <div class="info-icon">🏦</div>
+                    <h4>Home Loan Purpose</h4>
+                    <p>Accurate valuation reports required by banks for home loan approval and mortgage processing.</p>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-icon">🏠</div>
+                    <h4>Buy or Sell Decision</h4>
+                    <p>Know the fair market value before buying or selling to make informed property decisions.</p>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-icon">📑</div>
+                    <h4>Income Tax Filing</h4>
+                    <p>Capital gains calculation and IT return filing for property sale transactions.</p>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-icon">⚖️</div>
+                    <h4>Legal Purposes</h4>
+                    <p>Property valuation for court cases, partition, family settlement and legal disputes.</p>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-icon">🛡️</div>
+                    <h4>Insurance Coverage</h4>
+                    <p>Building valuation for home insurance coverage and claim settlement purposes.</p>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-icon">💰</div>
+                    <h4>Investment Analysis</h4>
+                    <p>Market value trends and future appreciation potential for investment planning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- Client Reviews Section -->
+<section class="reviews-section" id="reviews">
+    <div class="container">
+        <h2 class="section-title">What Our Clients Say</h2>
+        <p class="section-subtitle">Trusted by homeowners for Residential Property Valuation</p>
+        
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">★★★</div>
+                <p class="review-text">"Needed house valuation for home loan. They are SBI empanelled valuers. Did site visit and gave report in 2 days. Loan process completed very fast."</p>
+                <div class="review-author">
+                    <div class="author-avatar">RK</div>
+                    <div class="author-info">
+                        <h4>Rajesh Kumar</h4>
+                        <span>- Home Loan</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-stars">★★★★</div>
+                <p class="review-text">"Wanted to know market value to sell my flat. They checked surrounding area rates and amenities and gave accurate value. Sold at a good price."</p>
+                <div class="review-author">
+                    <div class="author-avatar">DP</div>
+                    <div class="author-info">
+                        <h4>Divya Priya</h4>
+                        <span>- Apartment Sale</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-stars">★★★★</div>
+                <p class="review-text">"Needed house valuation for family partition. Required fair value to divide between 3 brothers. They gave separate land value and building value. Everyone was satisfied."</p>
+                <div class="review-author">
+                    <div class="author-avatar">SM</div>
+                    <div class="author-info">
+                        <h4>Suresh Murugan</h4>
+                        <span>- Family Partition</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-stars">★★★</div>
+                <p class="review-text">"Stamp duty valuation for gift deed. They checked market value instead of guideline value and gave report. No problem at registration office, process was easy."</p>
+                <div class="review-author">
+                    <div class="author-avatar">LR</div>
+                    <div class="author-info">
+                        <h4>Lakshmi Ramesh</h4>
+                        <span>- Gift Deed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <section class="cta-section">
+        <div class="container">
+            <h2>Need Residential Property Valuation?</h2>
+            <p>Contact us for professional residential property valuation with detailed technical report</p>
+            <a href="tel:+919629015603" class="cta-btn">Call Now: +91 96290 15603</a>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-subtitle">Get in touch for professional valuation services</p>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <div class="response-time">⚡ We respond Immediately - 9:00 AM - 6:00 PM</div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <strong>Phone</strong>
+                            <a href="tel:+919629015603">+91 96290 15603</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email</strong>
+                             <a href="mailto:contact@md.mithravalpro.com">contact@md.mithravalpro.com</a><br>
+                            <a href="mailto:mithravalpro.com">mithravalpro.com</a>
+                        </div>
+                    </div>
+
+                    <div class="office-hours">
+                        <h4><i class="fas fa-clock"></i> Office Hours</h4>
+                        <p><b>Monday - Saturday:</b>9:00 AM - 6:00 PM</p>
+                        <p><b>Sunday:</b> Closed</p>
+                        <div class="address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>No.9, First Floor,<br>ECR road, Lawspet,<br>Puducherry-605008</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-box">
+                   <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3903.313175228201!2d79.81934609999999!3d11.9528056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a53615f9c14e6a3%3A0xcf58d0b9e228ca3b!2sMithra%20ValPro!5e0!3m2!1sen!2sin!4v1781496505901!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky Call Button Mobile -->
+    <a href="tel:+919629015603" class="call-sticky">
+        <i class="fas fa-phone-alt"></i>
+        <span>Call Now</span>
+    </a>
+
+    
+
+    <!-- JS - DROPDOWN CLICK + SCROLL HIDE + MOBILE MENU -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navbar = document.getElementById('navbar');
+        const headerTop = document.getElementById('headerTop');
+
+        // Scroll panna logo line mattum maraidum
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                headerTop.classList.add('hide');
+            } else {
+                headerTop.classList.remove('hide');
+            }
+        });
+
+        // Mobile menu toggle
+        menuToggle.addEventListener('click', () => {
+            navbar.classList.toggle('active');
+        });
+
+        // Dropdown click fix - CLICK PANA OPEN AAGUM
+        document.querySelectorAll('.dropbtn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const dropdown = this.parentElement;
+                
+                // Vera dropdown close pannu
+                document.querySelectorAll('.dropdown').forEach(d => {
+                    if(d !== dropdown) d.classList.remove('active');
+                });
+                
+                // Itha toggle pannu
+                dropdown.classList.toggle('active');
+            });
+        });
+
+        // Veliya click panna close aagum
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown') && !e.target.closest('.menu-toggle')) {
+                document.querySelectorAll('.dropdown').forEach(d => {
+                    d.classList.remove('active');
+                });
+                navbar.classList.remove('active');
+            }
+        });
+
+        // Resize panna mobile menu close
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 1200) {
+                navbar.classList.remove('active');
+                document.querySelectorAll('.dropdown').forEach(d => {
+                    d.classList.remove('active');
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
